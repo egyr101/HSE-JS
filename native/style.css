@@ -7,7 +7,13 @@ p {
   font-size: 16px;
   margin: 0;
 }
-
+button {
+  background-color: white;
+  border: 2px black solid;
+  border-radius: 10px;
+  cursor: pointer;
+  padding: 5px;
+}
 .main-container {
   width: 100%;
   min-height: 100vh;
@@ -33,13 +39,13 @@ p {
 }
 
 .form-container {
-  background-color: aliceblue;
+  background-color: rgb(208, 235, 235);
+  border-radius: 4px;
+  padding: 50px;
   display: flex;
   gap: 8px;
   flex-direction: column;
-  justify-items: start;
   text-align: center;
-  height: 40vh;
 }
 
 .footer-container {
@@ -48,6 +54,7 @@ p {
   background-color: rgb(40, 88, 88);
   text-align: center;
   align-content: center;
+  border: 3px grey;
 }
 
 .footer-text {
