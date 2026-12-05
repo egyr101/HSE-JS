@@ -4,6 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://gstatic.com" crossorigin />
+    <link href="https://googleapis.com" rel="stylesheet" />
     <script src="script.js"></script>
     <title>Формочка</title>
   </head>
@@ -15,12 +18,18 @@
         </div>
       </header>
       <form action="#" class="form-container">
-        <p>Форма входа в аккаунт</p>
+        <div class="form-follow-text">
+          <p>Войти в аккаунт</p>
+        </div>
         <button type="submit">Войти через Google</button>
         <button type="submit">Войти через VK</button>
         <span>или</span>
-        <input type="text" />
-        <input type="password" />
+        <input type="text" placeholder="Логин" class="form-input form-login" />
+        <input
+          type="password"
+          placeholder="Пароль"
+          class="form-input form-password"
+        />
         <label for="">
           <span>Сохранять сессию</span>
           <input type="checkbox" name="save_session" id="" />

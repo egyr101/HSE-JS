@@ -2,17 +2,23 @@ body {
   margin: 0;
 }
 p {
-  font-family: "Times New Roman", Times, serif;
+  font-family: "Cabin", sans-serif;
   color: #091110;
-  font-size: 16px;
   margin: 0;
 }
 button {
-  background-color: white;
-  border: 2px black solid;
-  border-radius: 10px;
+  background-color: rgb(241, 255, 253);
+  border: 1px rgba(50, 52, 53, 0.587) solid;
+  border-radius: 16px;
   cursor: pointer;
-  padding: 5px;
+  padding: 10px;
+  transition: background-color 0.3s ease;
+}
+button:hover {
+  background-color: rgb(190, 230, 223);
+}
+span {
+  font-family: Georgia, "Times New Roman", Times, serif;
 }
 .main-container {
   width: 100%;
@@ -41,13 +47,30 @@ button {
 .form-container {
   background-color: rgb(208, 235, 235);
   border-radius: 4px;
-  padding: 50px;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.15);
+  padding: 35px;
   display: flex;
   gap: 8px;
   flex-direction: column;
   text-align: center;
+  width: 300px;
 }
-
+.form-follow-text {
+  text-align: start;
+  font-size: 26px;
+  font-weight: 700;
+}
+.form-input {
+  background-color: rgb(222, 241, 240);
+  border: 1px rgb(103, 108, 107) solid;
+  border-radius: 8px;
+  padding: 10px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+.form-input:hover {
+  background-color: rgb(200, 212, 212);
+}
 .footer-container {
   width: 100vw;
   height: 10vh;
