@@ -21,8 +21,14 @@
         <div class="form-follow-text">
           <p>Войти в аккаунт</p>
         </div>
-        <button type="submit">Войти через Google</button>
-        <button type="submit">Войти через VK</button>
+        <button type="button" class="button-login button-login-google">
+          <span>Войти через Google</span>
+          <img src="images/google-logo.webp" alt="" class="img-form-button" />
+        </button>
+        <button type="button" class="button-login button-login-vk">
+          <span>Войти через VK</span>
+          <img src="images/vk-logo.webp" alt="" class="img-form-button" />
+        </button>
         <span>или</span>
         <input type="text" placeholder="Логин" class="form-input form-login" />
         <input
@@ -34,7 +40,9 @@
           <span>Сохранять сессию</span>
           <input type="checkbox" name="save_session" id="" />
         </label>
-        <button type="submit">Войти</button>
+        <button type="submit">
+          <p style="font-size: 20px">Войти</p>
+        </button>
       </form>
       <footer>
         <div class="footer-container">
