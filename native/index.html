@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://gstatic.com" crossorigin />
     <link href="https://googleapis.com" rel="stylesheet" />
-    <script src="script.js"></script>
+    <script defer src="script.js"></script>
     <title>Формочка</title>
   </head>
   <body>
@@ -17,7 +17,7 @@
           <p class="header-text">Самая крутая форма аутх эвер</p>
         </div>
       </header>
-      <form action="#" class="form-container">
+      <form action="#" class="form-container" id="loginForm">
         <div class="form-follow-text">
           <p>Войти в аккаунт</p>
         </div>
@@ -30,17 +30,23 @@
           <img src="images/vk-logo.webp" alt="" class="img-form-button" />
         </button>
         <span>или</span>
-        <input type="text" placeholder="Логин" class="form-input form-login" />
+        <input
+          type="text"
+          placeholder="Логин"
+          class="form-input form-login"
+          id="formInputLogin"
+        />
         <input
           type="password"
           placeholder="Пароль"
           class="form-input form-password"
+          id="formInputPassword"
         />
         <label for="" class="form-checkbox-session">
           <span>Сохранять сессию</span>
           <input type="checkbox" name="save_session" id="" />
         </label>
-        <button type="submit">
+        <button type="submit" id="submitButton">
           <p style="font-size: 20px">Войти</p>
         </button>
       </form>
