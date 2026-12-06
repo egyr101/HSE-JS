@@ -20,20 +20,36 @@ const users = new Map([
 const form = document.getElementById("loginForm");
 const buttonFormSubmit = document.getElementById("submitButton");
 
-buttonFormSubmit.addEventListener("click", function () {
+buttonFormSubmit.addEventListener("click", () => {
   login = document.getElementById("formInputLogin").value;
   password = document.getElementById("formInputPassword").value;
-
-  user = users.get(login);
-  if (!user) {
-    console.log("Error login");
+  errorValidation = validatePassword(password);
+  if (errorValidation != "") {
+    console.log("Invalid format password");
   } else {
-    if (user.password == password) {
-      console.log(
-        `User with email: ${user.email} and role: ${user.role} authorized successfully`,
-      );
+    user = users.get(login);
+    if (!user) {
+      console.log("Error authorized");
     } else {
-      console.log("Error login");
+      if (user.password == password) {
+        console.log(
+          `User with email: ${user.email} and role: ${user.role} authorized successfully`,
+        );
+      } else {
+        console.log("Error login");
+      }
     }
   }
 });
+
+function validatePassword(password) {
+  if (password.length < 8 || password.length > 32) {
+    return "Длина пароля должна быть от 8 до 32 символов";
+  }
+
+  if (!/\d/.test(password) || !/\p{L}/u.test(password)) {
+    return "В пароле должна быть хотя бы одна буква и хотя бы одна цифра";
+  }
+
+  return "";
+}
