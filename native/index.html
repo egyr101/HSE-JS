@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://gstatic.com" crossorigin />
     <link href="https://googleapis.com" rel="stylesheet" />
-    <script defer src="script.js"></script>
+    <script src="script.js" defer></script>
     <title>Формочка</title>
   </head>
   <body>
@@ -19,7 +19,7 @@
       </header>
       <form action="#" class="form-container" id="loginForm">
         <div class="form-follow-text">
-          <p>Войти в аккаунт</p>
+          <p id="follow-text">Войти в аккаунт</p>
         </div>
         <button type="button" class="button-login button-login-google">
           <span>Войти через Google</span>
@@ -46,7 +46,11 @@
         />
         <label for="" class="form-checkbox-session">
           <span>Сохранять сессию</span>
-          <input type="checkbox" name="save_session" id="" />
+          <input
+            type="checkbox"
+            name="save_session"
+            id="save_session-checkbox"
+          />
         </label>
         <button type="submit" id="submitButton">
           <p style="font-size: 20px">Войти</p>

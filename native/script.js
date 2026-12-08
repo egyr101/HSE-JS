@@ -2,15 +2,15 @@ class User {
   email;
   role;
   password;
+  isAuthorized;
 
   constructor(email, role, password) {
     this.email = email;
     this.role = role;
     this.password = password;
+    this.isAuthorized = false;
   }
 }
-
-const userAdmin = new User("admin@exam.com", "admin", "secret-key-1234");
 
 const users = new Map([
   ["login@exam.com", new User("login@exam.com", "user", "12345678")],
@@ -20,10 +20,11 @@ const users = new Map([
 const form = document.getElementById("loginForm");
 const buttonFormSubmit = document.getElementById("submitButton");
 
-buttonFormSubmit.addEventListener("click", () => {
-  login = document.getElementById("formInputLogin").value;
-  password = document.getElementById("formInputPassword").value;
-  errorValidation = validatePassword(password);
+buttonFormSubmit.addEventListener("click", (event) => {
+  event.preventDefault();
+  const login = document.getElementById("formInputLogin").value;
+  const password = document.getElementById("formInputPassword").value;
+  const errorValidation = validatePassword(password);
   if (errorValidation != "") {
     console.log("Invalid format password");
   } else {
@@ -32,6 +33,13 @@ buttonFormSubmit.addEventListener("click", () => {
       console.log("Error authorized");
     } else {
       if (user.password == password) {
+        user.isAuthorized = true;
+        const checkBox = document.getElementById("save_session-checkbox");
+        if (checkBox.checked) {
+          saveSession(user);
+        }
+        const followText = document.getElementById("follow-text");
+        followText.textContent = `С возвращением, ${user.email}`;
         console.log(
           `User with email: ${user.email} and role: ${user.role} authorized successfully`,
         );
@@ -53,3 +61,37 @@ function validatePassword(password) {
 
   return "";
 }
+
+function saveSession(user) {
+  const sessionData = {
+    email: user.email,
+    timestamp: Date.now(),
+  };
+  localStorage.setItem("userSession", JSON.stringify(sessionData));
+}
+
+function checkAutoLogin() {
+  const savedSession = localStorage.getItem("userSession");
+
+  if (savedSession) {
+    const sessionData = JSON.parse(savedSession);
+
+    const EXPIRED_AT = 5 * 60 * 1000;
+    const isExpired = Date.now() - sessionData.timestamp > EXPIRED_AT;
+
+    if (isExpired) {
+      localStorage.removeItem("userSession");
+    } else {
+      const user = users.get(sessionData.email);
+      if (user) {
+        user.isAuthorized = true;
+        const followText = document.getElementById("follow-text");
+        if (followText) {
+          followText.textContent = `С возвращением, ${user.email}`;
+        }
+      }
+    }
+  }
+}
+
+checkAutoLogin();
