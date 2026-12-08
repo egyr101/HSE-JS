@@ -1,4 +1,4 @@
-class User {
+export class User {
   email;
   role;
   password;
@@ -12,44 +12,46 @@ class User {
   }
 }
 
-const users = new Map([
+export const users = new Map([
   ['login@exam.com', new User('login@exam.com', 'user', '12345678')],
   ['admin@exam.com', new User('admin@exam.com', 'admin', 'secret-key-1234')],
 ]);
 
-const buttonFormSubmit = document.getElementById('submitButton');
+if (typeof window !== 'undefined') {
+  const buttonFormSubmit = document.getElementById('submitButton');
 
-buttonFormSubmit!.addEventListener('click', (event) => {
-  event.preventDefault();
-  const login = document.getElementById('formInputLogin')!.textContent;
-  const password = document.getElementById('formInputPassword')!.textContent;
-  const errorValidation = validatePassword(password);
-  if (errorValidation != '') {
-    console.log('Invalid format password');
-  } else {
-    const user = users.get(login);
-    if (!user) {
-      console.log('Error authorized');
+  buttonFormSubmit!.addEventListener('click', (event) => {
+    event.preventDefault();
+    const login = (document.getElementById('formInputLogin') as HTMLInputElement)!.value;
+    const password = (document.getElementById('formInputPassword') as HTMLInputElement)!.value;
+    const errorValidation = validatePassword(password);
+    if (errorValidation != '') {
+      console.log('Invalid format password');
     } else {
-      if (user.password == password) {
-        user.isAuthorized = true;
-        const checkBox = document.getElementById('save_session-checkbox') as HTMLInputElement;
-        if (checkBox.checked) {
-          saveSession(user);
-        }
-        const followText = document.getElementById('follow-text');
-        followText!.textContent = `С возвращением, ${user.email}`;
-        console.log(
-          `User with email: ${user.email} and role: ${user.role} authorized successfully`,
-        );
+      const user = users.get(login);
+      if (!user) {
+        console.log('Error authorized');
       } else {
-        console.log('Error login');
+        if (user.password == password) {
+          user.isAuthorized = true;
+          const checkBox = document.getElementById('save_session-checkbox') as HTMLInputElement;
+          if (checkBox.checked) {
+            saveSession(user);
+          }
+          const followText = document.getElementById('follow-text');
+          followText!.textContent = `С возвращением, ${user.email}`;
+          console.log(
+            `User with email: ${user.email} and role: ${user.role} authorized successfully`,
+          );
+        } else {
+          console.log('Error login');
+        }
       }
     }
-  }
-});
+  });
+}
 
-function validatePassword(password: string) {
+export function validatePassword(password: string) {
   if (password.length < 8 || password.length > 32) {
     return 'Длина пароля должна быть от 8 до 32 символов';
   }
@@ -61,7 +63,7 @@ function validatePassword(password: string) {
   return '';
 }
 
-function saveSession(user: User) {
+export function saveSession(user: User) {
   const sessionData = {
     email: user.email,
     timestamp: Date.now(),
@@ -69,7 +71,7 @@ function saveSession(user: User) {
   localStorage.setItem('userSession', JSON.stringify(sessionData));
 }
 
-function checkAutoLogin() {
+export function checkAutoLogin() {
   const savedSession = localStorage.getItem('userSession');
 
   if (savedSession) {
