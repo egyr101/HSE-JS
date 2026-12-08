@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://gstatic.com" crossorigin />
+    <link href="https://googleapis.com" rel="stylesheet" />
+    <title>Формочка</title>
+    <script type="module" crossorigin src="/assets/index-CyDuLI0K.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-C6ArPovJ.css">
+  </head>
+  <body>
+    <div class="main-container">
+      <header>
+        <div class="header-container">
+          <p class="header-text">Самая крутая форма аутх эвер</p>
+        </div>
+      </header>
+      <form action="#" class="form-container" id="loginForm">
+        <div class="form-follow-text">
+          <p id="follow-text">Войти в аккаунт</p>
+        </div>
+        <button type="button" class="button-login button-login-google">
+          <span>Войти через Google</span>
+          <img src="images/google-logo.webp" alt="" class="img-form-button" />
+        </button>
+        <button type="button" class="button-login button-login-vk">
+          <span>Войти через VK</span>
+          <img src="images/vk-logo.webp" alt="" class="img-form-button" />
+        </button>
+        <span>или</span>
+        <input
+          type="email"
+          required
+          placeholder="Логин"
+          class="form-input form-login"
+          id="formInputLogin"
+        />
+        <input
+          type="password"
+          required
+          placeholder="Пароль"
+          class="form-input form-password"
+          id="formInputPassword"
+        />
+        <label for="" class="form-checkbox-session">
+          <span>Сохранять сессию</span>
+          <input
+            type="checkbox"
+            name="save_session"
+            id="save_session-checkbox"
+          />
+        </label>
+        <button type="submit" id="submitButton">
+          <p style="font-size: 20px">Войти</p>
+        </button>
+      </form>
+      <footer>
+        <div class="footer-container">
+          <p class="footer-text">Copyright © 2026. Формочка</p>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>
