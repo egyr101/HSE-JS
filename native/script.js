@@ -22,8 +22,8 @@ const buttonFormSubmit = document.getElementById("submitButton");
 
 buttonFormSubmit.addEventListener("click", (event) => {
   event.preventDefault();
-  const login = document.getElementById("formInputLogin").value;
-  const password = document.getElementById("formInputPassword").value;
+  const login = document.getElementById("formInputLogin").textContent;
+  const password = document.getElementById("formInputPassword").textContent;
   const errorValidation = validatePassword(password);
   if (errorValidation != "") {
     console.log("Invalid format password");
