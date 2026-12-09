@@ -13,7 +13,7 @@ export class User {
 }
 
 export const users = new Map([
-  ['login@exam.com', new User('login@exam.com', 'user', '12345678')],
+  ['login@exam.com', new User('login@exam.com', 'user', '1234abcd')],
   ['admin@exam.com', new User('admin@exam.com', 'admin', 'secret-key-1234')],
 ]);
 
