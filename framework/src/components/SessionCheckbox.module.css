@@ -1,0 +1,19 @@
+.label {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-content: center;
+  font-family: Georgia, 'Times New Roman', Times, serif;
+}
+
+.checkbox {
+  margin: 0;
+  cursor: pointer;
+  margin-left: 10px;
+  margin-top: 1px;
+}
+
+.checkbox:focus-visible {
+  outline: 3px solid rgb(40, 88, 88);
+  outline-offset: 3px;
+}

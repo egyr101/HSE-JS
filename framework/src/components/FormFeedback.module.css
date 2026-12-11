@@ -1,0 +1,20 @@
+.feedback {
+  font-family: 'Cabin', sans-serif;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: left;
+  border-radius: 6px;
+  padding: 8px;
+  overflow-wrap: anywhere;
+}
+
+.error {
+  color: #7a1720;
+  background-color: #fff0f0;
+}
+
+.info {
+  color: #173c3c;
+  background-color: #effafa;
+}

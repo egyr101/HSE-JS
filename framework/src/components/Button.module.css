@@ -1,0 +1,55 @@
+.button {
+  background-color: rgb(241, 255, 253);
+  border: 1px rgba(50, 52, 53, 0.587) solid;
+  border-radius: 24px;
+  cursor: pointer;
+  padding: 10px;
+  transition: background-color 0.5s ease;
+}
+
+.button:hover {
+  background-color: rgb(190, 230, 223);
+}
+
+.button:active {
+  background-color: rgb(157, 201, 193);
+}
+
+.button:focus-visible {
+  outline: 3px solid rgb(40, 88, 88);
+  outline-offset: 3px;
+}
+
+.primary {
+  background-color: rgb(170, 192, 190);
+  transition: background-color 0.3s ease;
+}
+
+.primary:hover {
+  background-color: rgb(143, 168, 164);
+}
+
+.primary:active {
+  background-color: rgb(115, 147, 141);
+}
+
+.text {
+  font-family: 'Cabin', sans-serif;
+  font-size: 20px;
+}
+
+@media (max-width: 500px) {
+  .button {
+    padding: 5px;
+  }
+
+  .primary {
+    padding: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+}

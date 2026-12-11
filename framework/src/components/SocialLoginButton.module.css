@@ -1,0 +1,65 @@
+.button {
+  background-color: rgb(241, 255, 253);
+  border: 1px rgba(50, 52, 53, 0.587) solid;
+  border-radius: 24px;
+  cursor: pointer;
+  padding: 10px;
+  transition: background-color 0.5s ease;
+  font-size: 16px;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+}
+
+.button:hover {
+  background-color: rgb(190, 230, 223);
+}
+
+.button:active {
+  background-color: rgb(157, 201, 193);
+}
+
+.button:focus-visible {
+  outline: 3px solid rgb(40, 88, 88);
+  outline-offset: 3px;
+}
+
+.label {
+  font-family: Georgia, 'Times New Roman', Times, serif;
+}
+
+.image {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  margin-left: 10px;
+}
+
+.button:hover .image {
+  animation: rotate 3s infinite linear;
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 500px) {
+  .button {
+    padding: 5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+
+  .button:hover .image {
+    animation: none;
+  }
+}
